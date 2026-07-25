@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focal — A pro shoot, on demand.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:   #0F0E0C;
+      --gold:  #E9A23B;
+      --paper: #F4EFE6;
+      --clay:  #C4553B;
+      --slate: #3A5A55;
+      --char:  #1C1B19;
+      --muted: #888888;
+    }
+
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--ink);
+      color: var(--paper);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ──────────────────────────────────────────── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      height: 68px;
+      background: var(--ink);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1d1c1a;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .logo-name {
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--paper);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #888;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--paper); }
+
+    /* ── BUTTONS ──────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--paper);
+      border: 1.5px solid #3a3836;
+    }
+
+    .btn-outline:hover { border-color: #666; }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+    }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 110px 80px 100px;
+      background: var(--ink);
+    }
+
+    .hero-heading {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 62px;
+      line-height: 1.06;
+      color: var(--paper);
+      margin-bottom: 22px;
+    }
+
+    .hero-heading em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: #999;
+      max-width: 400px;
+      margin-bottom: 36px;
+      line-height: 1.75;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 60px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 44px;
+    }
+
+    .stat-n {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 30px;
+      color: var(--paper);
+    }
+
+    .stat-l {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .hero-visual {
+      background: #181614;
+      border-radius: 16px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual-inner {
+      width: 110px;
+      height: 110px;
+      border: 2.5px solid #2e2c29;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual-inner::after {
+      content: '';
+      width: 30px;
+      height: 30px;
+      background: #2e2c29;
+      border-radius: 50%;
+    }
+
+    /* ── HOW IT WORKS ─────────────────────────────────── */
+    .section-how {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 100px 80px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 14px;
+    }
+
+    .section-h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 42px;
+      line-height: 1.1;
+      margin-bottom: 56px;
+    }
+
+    .section-h2.light { color: var(--paper); }
+    .section-h2.dark  { color: var(--ink); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 32px 28px;
+      border-radius: 12px;
+    }
+
+    .step-n {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 26px;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .step-t {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .step-d {
+      font-size: 13px;
+      color: #999;
+      line-height: 1.65;
+    }
+
+    /* ── CREATOR ──────────────────────────────────────── */
+    .section-creator {
+      background: var(--slate);
+      padding: 100px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .creator-h {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 48px;
+      line-height: 1.1;
+      color: var(--paper);
+      margin-bottom: 18px;
+    }
+
+    .creator-sub {
+      font-size: 15px;
+      color: rgba(244, 239, 230, 0.65);
+      line-height: 1.75;
+      margin-bottom: 34px;
+      max-width: 380px;
+    }
+
+    .creator-visual {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 12px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: rgba(244,239,230,0.25);
+    }
+
+    /* ── REVIEWS ──────────────────────────────────────── */
+    .section-reviews {
+      background: var(--char);
+      padding: 100px 80px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 52px;
+    }
+
+    .review {
+      background: #222120;
+      padding: 32px;
+      border-radius: 12px;
+    }
+
+    .review-q {
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 28px;
+    }
+
+    .review-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--paper);
+    }
+
+    .review-role {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ── APP ──────────────────────────────────────────── */
+    .section-app {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 100px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .app-h {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 48px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .app-sub {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 34px;
+    }
+
+    .phones {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 145px;
+      height: 295px;
+      background: var(--ink);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #333;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      padding: 64px 80px 36px;
+      border-top: 1px solid #1d1c1a;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid #1d1c1a;
+      margin-bottom: 28px;
+    }
+
+    .footer-brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.65;
+      max-width: 220px;
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .footer-col a {
+      color: #888;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--paper); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: #3a3836;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark"></div>
+    <span class="logo-name">focal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#clients">For Clients</a></li>
+    <li><a href="#creators">For Creators</a></li>
+    <li><a href="#how">Pricing</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <a href="#" class="btn btn-gold">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="clients">
+  <div>
+    <h1 class="hero-heading">
+      Your perfect shot,<br>
+      <em>booked in minutes.</em>
+    </h1>
+    <p class="hero-sub">
+      Focal connects you with professional photographers and videographers on demand.
+      Any style. Any city. Anytime.
+    </p>
+    <div class="hero-ctas">
+      <a href="#" class="btn btn-gold">Book a Photographer</a>
+      <a href="#" class="btn btn-outline">Become a Creator</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-n">10,000+</div>
+        <div class="stat-l">Shoots booked</div>
+      </div>
+      <div>
+        <div class="stat-n">4.9</div>
+        <div class="stat-l">Avg creator rating</div>
+      </div>
+      <div>
+        <div class="stat-n">200+</div>
+        <div class="stat-l">Creators in Emirates</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section-how" id="how">
+  <p class="section-eyebrow">Simple by design</p>
+  <h2 class="section-h2 dark">How it works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">01</div>
+      <div class="step-t">Search</div>
+      <p class="step-d">Browse verified creators filtered by style, category, availability and location.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <div class="step-t">Book</div>
+      <p class="step-d">Pick a time, drop your location. Confirm in under 2 minutes.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <div class="step-t">Shoot</div>
+      <p class="step-d">Your creator arrives on time. Track live from the app. Reschedule anything.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">04</div>
+      <div class="step-t">Receive</div>
+      <p class="step-d">Photos or video delivered digitally. Download, favourite, share — it's yours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CREATOR -->
+<section class="section-creator" id="creators">
+  <div>
+    <h2 class="creator-h">Get paid to do<br>what you love.</h2>
+    <p class="creator-sub">
+      Set your own rates. Own your schedule.
+      Get matched with clients who value your craft.
+    </p>
+    <a href="#" class="btn btn-gold">Apply as Creator</a>
+  </div>
+  <div class="creator-visual">Creator portfolio preview</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-reviews">
+  <h2 class="section-h2 light">Creators and clients love Focal</h2>
+  <div class="reviews-grid">
+    <div class="review">
+      <p class="review-q">"Booked a last-minute photographer in minutes. Photos were delivered the next morning. Absolutely seamless."</p>
+      <div class="review-name">Hassan B.</div>
+      <div class="review-role">Marketing Director</div>
+    </div>
+    <div class="review">
+      <p class="review-q">"Focal replaced my entire client acquisition process. I'm fully booked every week without the hassle."</p>
+      <div class="review-name">Sarah G.</div>
+      <div class="review-role">Photographer</div>
+    </div>
+    <div class="review">
+      <p class="review-q">"The booking interface is unlike anything else. Smart, friendly — and my photographer showed up perfectly on time."</p>
+      <div class="review-name">Yara M.</div>
+      <div class="review-role">Marketing Director</div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section class="section-app">
+  <div>
+    <h2 class="app-h">Available on iOS</h2>
+    <p class="app-sub">Android coming soon.</p>
+    <a href="#" class="btn btn-dark">Download on the App Store</a>
+  </div>
+  <div class="phones">
+    <div class="phone">Home screen</div>
+    <div class="phone">Booking</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="logo">
+        <div class="logo-mark"></div>
+        <span class="logo-name">focal</span>
+      </a>
+      <p class="footer-brand-sub">On-demand photo &amp; videography for the Emirates and beyond.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">How Focal Works</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">For Creators</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Creator Agreement</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-copy">© 2026 Focal Technologies FZ-LLC. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
